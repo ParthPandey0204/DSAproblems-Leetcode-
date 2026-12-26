@@ -1,8 +1,7 @@
-
 class Solution {
 public:
     int characterReplacement(string s, int k) {
-        vector<int> freq(26, 0);
+        int freq[26] = {0};
 
         int left = 0;
         int maxFreq = 0;
@@ -14,6 +13,7 @@ public:
 
             maxFreq = max(maxFreq, freq[s[right] - 'A']);
 
+            // If replacements needed > k, shrink window
             while ((right - left + 1) - maxFreq > k) {
                 freq[s[left] - 'A']--;
                 left++;
@@ -25,4 +25,3 @@ public:
         return ans;
     }
 };
-
